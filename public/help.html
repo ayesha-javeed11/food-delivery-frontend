@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support – Partner Onboarding | Foodie Crush</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Header & Navigation -->
+<header class="bg-white shadow-lg z-50">
+    <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between py-4">
+            <!-- Left Section: Logo and Corporate -->
+            <div class="flex items-center space-x-8">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-utensils text-white text-lg"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+                            Foodie Crush
+                        </h1>
+                    </a>
+                </div>
+
+                <!-- Corporate -->
+                <div class="hidden md:block">
+                    <a href="corporate.html" class="text-gray-600 font-medium hover:text-orange-500 cursor-pointer transition-colors">
+                        Foodie Crush Corporate
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Section: Nav Items -->
+            <div class="flex items-center space-x-6">
+                <!-- Search -->
+                <div class="relative">
+                    <button onclick="toggleSearch()" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors rounded-lg hover:bg-orange-50">
+                        <i class="fas fa-search text-lg"></i>
+                        <span class="hidden sm:block font-medium">Search</span>
+                    </button>
+                    <div id="searchBar" class="absolute top-full right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-xl p-4 hidden slide-enter">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-search text-gray-400"></i>
+                            <input type="text" id="searchInput" placeholder="Search for food, restaurants..." class="flex-1 outline-none text-gray-700 placeholder-gray-400">
+                            <button onclick="clearSearch()" class="text-orange-500 hover:text-orange-600">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-gray-100">
+                            <p class="text-xs text-gray-500 mb-2">Popular Searches</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm cursor-pointer hover:bg-orange-100 hover:text-orange-600">Pizza</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm cursor-pointer hover:bg-orange-100 hover:text-orange-600">Burger</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm cursor-pointer hover:bg-orange-100 hover:text-orange-600">Biryani</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offers -->
+                <div class="relative">
+                    <a href="offers.html" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors rounded-lg hover:bg-orange-50">
+                        <i class="fas fa-gift text-lg"></i>
+                        <span class="hidden sm:block font-medium">Offers</span>
+                    </a>
+                    <div class="absolute -top-1 -right-1 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs px-2 py-1 rounded-full font-bold animate-pulse">
+                        NEW
+                    </div>
+                </div>
+
+                <!-- Help -->
+                <a href="help.html" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors rounded-lg hover:bg-orange-50">
+                    <i class="fas fa-question-circle text-lg"></i>
+                    <span class="hidden sm:block font-medium">Help</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html" class="relative flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg hover:from-orange-600 hover:to-red-600 transition-all transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-shopping-cart text-lg"></i>
+                    <span class="font-medium">Cart</span>
+                    <span id="cartBadge" class="absolute -top-2 -right-2 bg-green-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center hidden animate-bounce">0</span>
+                </a>
+
+                <!-- Login -->
+                <a href="login.html" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors rounded-lg hover:bg-orange-50">
+                    <i class="fas fa-sign-in-alt text-lg"></i>
+                    <span class="hidden sm:block font-medium">Login</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center justify-between py-2 border-t border-gray-100">
+            <button onclick="toggleMobileMenu()" class="flex items-center space-x-2 text-gray-600">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden bg-white border-t border-gray-200 hidden">
+        <div class="px-6 py-4 space-y-4">
+            <a href="corporate.html" class="flex items-center space-x-3 text-gray-600 hover:text-orange-500">
+                <i class="fas fa-building w-5"></i>
+                <span>Foodie Crush Corporate</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 text-gray-600 hover:text-orange-500">
+                <i class="fas fa-search w-5"></i>
+                <span>Search</span>
+            </a>
+            <a href="offers.html" class="flex items-center space-x-3 text-gray-600 hover:text-orange-500">
+                <i class="fas fa-gift w-5"></i>
+                <span>Offers</span>
+                <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">NEW</span>
+            </a>
+            <a href="help.html" class="flex items-center space-x-3 text-gray-600 hover:text-orange-500">
+                <i class="fas fa-question-circle w-5"></i>
+                <span>Help</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        }
+        
+        .sidebar-item {
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-item:hover {
+            background-color: #fef3f2;
+            border-left: 4px solid #ff6b35;
+        }
+        
+        .sidebar-item.active {
+            background-color: #fff7ed;
+            border-left: 4px solid #ff6b35;
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        .faq-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .faq-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #ff6b35;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.expanded {
+            max-height: 500px;
+        }
+        
+        .rotate-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .rotate-icon.rotated {
+            transform: rotate(180deg);
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .mobile-menu.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-lg">FC</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Foodie Crush</h1>
+                        <p class="text-sm text-gray-600">Partner Support</p>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-600 hover:text-orange-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Title -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Help & Support – Partner Onboarding</h1>
+            <p class="text-gray-600">Everything you need to know about joining Foodie Crush as a restaurant partner</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Left Column - Navigation Panel -->
+            <div class="md:w-1/4">
+                <!-- Desktop Sidebar -->
+                <div class="hidden md:block bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Categories</h3>
+                    <nav class="space-y-2">
+                        <a href="#" class="sidebar-item active flex items-center p-3 rounded-lg text-sm">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                            Partner Onboarding
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Legal
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            FAQs
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            Instant Onboarding
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            Foodie Crush Policies
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            Restaurant Support FAQ
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Mobile Sidebar -->
+                <div id="mobile-sidebar" class="mobile-menu md:hidden fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Categories</h3>
+                            <button id="close-mobile-menu" class="p-2 rounded-md text-gray-600 hover:text-orange-500">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <nav class="space-y-2">
+                            <a href="#" class="sidebar-item active flex items-center p-3 rounded-lg text-sm">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                </svg>
+                                Partner Onboarding
+                            </a>
+                            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                Legal
+                            </a>
+                            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                FAQs
+                            </a>
+                            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                Instant Onboarding
+                            </a>
+                            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                                Foodie Crush Policies
+                            </a>
+                            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-sm text-gray-700">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                                Restaurant Support FAQ
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - FAQ Content -->
+            <div class="md:w-3/4">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">Partner Onboarding FAQs</h2>
+                        <p class="text-gray-600">Find answers to common questions about joining Foodie Crush as a restaurant partner</p>
+                    </div>
+
+                    <!-- FAQ Items -->
+                    <div class="space-y-4">
+                        <!-- FAQ 1 -->
+                        <div class="faq-card rounded-lg p-6">
+                            <button class="faq-question w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                                <h3 class="text-lg font-semibold text-gray-900 pr-4">I want to partner my restaurant with Foodie Crush. How do I start?</h3>
+                                <svg class="rotate-icon w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-answer mt-4">
+                                <p class="text-gray-600 leading-relaxed">Getting started with Foodie Crush is simple! You can begin by visiting our partner portal or contacting our restaurant onboarding team. We'll guide you through a quick registration process where you'll provide basic information about your restaurant, including location, cuisine type, and operating hours. Our team will then reach out within 24 hours to discuss the next steps and schedule a consultation to understand your specific needs.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="faq-card rounded-lg p-6">
+                            <button class="faq-question w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                                <h3 class="text-lg font-semibold text-gray-900 pr-4">What documents are required to list my restaurant on Foodie Crush?</h3>
+                                <svg class="rotate-icon w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-answer mt-4">
+                                <p class="text-gray-600 leading-relaxed">To list your restaurant, you'll need: (1) FSSAI License - Food safety license issued by the government, (2) GST Registration Certificate, (3) Restaurant/Shop License from local municipal authority, (4) PAN Card of the business, (5) Bank account details for payment settlements, (6) High-quality photos of your restaurant and menu items, and (7) Digital menu with accurate pricing. Our team will help you organize these documents and ensure everything meets our quality standards.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="faq-card rounded-lg p-6">
+                            <button class="faq-question w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                                <h3 class="text-lg font-semibold text-gray-900 pr-4">Can I opt out of third-party integrations like Google Reserve?</h3>
+                                <svg class="rotate-icon w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-answer mt-4">
+                                <p class="text-gray-600 leading-relaxed">Yes, absolutely! All third-party integrations are optional and you have full control over which services you want to enable. While integrations like Google Reserve, social media connections, and review platforms can help increase your visibility and bookings, you can choose to opt out at any time through your partner dashboard. Our team will explain the benefits of each integration during onboarding, but the final decision is always yours.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="faq-card rounded-lg p-6">
+                            <button class="faq-question w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                                <h3 class="text-lg font-semibold text-gray-900 pr-4">After submitting documents, how long does it take for my restaurant to go live?</h3>
+                                <svg class="rotate-icon w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-answer mt-4">
+                                <p class="text-gray-600 leading-relaxed">Once you submit all required documents, our verification process typically takes 3-5 business days. This includes document verification, menu setup, photography (if needed), and quality checks. For restaurants with complete documentation and high-quality photos, we offer an express onboarding option that can get you live within 24-48 hours. We'll keep you updated throughout the process and notify you immediately once your restaurant is live on the platform.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 5 -->
+                        <div class="faq-card rounded-lg p-6">
+                            <button class="faq-question w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                                <h3 class="text-lg font-semibold text-gray-900 pr-4">Is there a one-time onboarding fee? What does it cover?</h3>
+                                <svg class="rotate-icon w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-answer mt-4">
+                                <p class="text-gray-600 leading-relaxed">Foodie Crush charges a one-time onboarding fee of ₹2,999, which covers: professional menu photography (up to 15 items), restaurant listing setup and optimization, initial marketing boost for the first month, dedicated account manager support, training on our partner dashboard and order management system, and promotional materials like stickers and standees. This fee is waived for restaurants that commit to a 12-month partnership agreement.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 6 -->
+                        <div class="faq-card rounded-lg p-6">
+                            <button class="faq-question w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                                <h3 class="text-lg font-semibold text-gray-900 pr-4">Who can I contact for help during the onboarding process?</h3>
+                                <svg class="rotate-icon w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-answer mt-4">
+                                <p class="text-gray-600 leading-relaxed">You'll have multiple support channels available: (1) Dedicated Account Manager - assigned to guide you through the entire process, (2) Partner Support Helpline: 1800-123-FOODIE (available 9 AM - 9 PM), (3) Email support: partners@foodiecrush.com, (4) WhatsApp Business support for quick queries, and (5) Live chat on our partner portal. Our support team is trained to help with document submission, technical setup, menu optimization, and any questions you might have during onboarding.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 7 -->
+                        <div class="faq-card rounded-lg p-6">
+                            <button class="faq-question w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                                <h3 class="text-lg font-semibold text-gray-900 pr-4">What commission rates does Foodie Crush charge?</h3>
+                                <svg class="rotate-icon w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-answer mt-4">
+                                <p class="text-gray-600 leading-relaxed">Our commission structure is transparent and competitive: Delivery orders: 18-25% (varies by location and restaurant category), Pickup orders: 12-15%, Dine-in reservations: 5-8% of the bill amount. New partners get a reduced commission rate of 15% for the first 3 months. High-performing restaurants with excellent ratings and consistent order volumes may qualify for lower commission tiers. We also offer volume-based discounts for restaurants processing 500+ orders per month.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 8 -->
+                        <div class="faq-card rounded-lg p-6">
+                            <button class="faq-question w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                                <h3 class="text-lg font-semibold text-gray-900 pr-4">I don't have an FSSAI license. Can I still onboard my restaurant?</h3>
+                                <svg class="rotate-icon w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-answer mt-4">
+                                <p class="text-gray-600 leading-relaxed">An FSSAI license is mandatory for all food businesses in India, and we cannot onboard restaurants without this license for legal and safety reasons. However, we can help you obtain your FSSAI license! Our partner support team can guide you through the application process, connect you with approved consultants, and even provide a checklist of requirements. The process typically takes 7-15 days for basic licenses. We can begin preparing your restaurant profile while your FSSAI application is in progress, so you can go live immediately once the license is approved.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Section -->
+                    <div class="mt-12 p-6 bg-orange-50 rounded-lg border border-orange-200">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Still have questions?</h3>
+                                <p class="text-gray-600 mb-4">Our partner support team is here to help you every step of the way.</p>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <button class="gradient-bg text-white px-6 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-300">
+                                        Contact Support
+                                    </button>
+                                    <button class="border border-orange-500 text-orange-500 px-6 py-2 rounded-lg font-medium hover:bg-orange-50 transition-all duration-300">
+                                        Schedule a Call
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden"></div>
+    <!-- Footer -->
+<footer class="bg-black text-white py-12">
+    <div class="container mx-auto px-4">
+        <!-- Team Info Side by Side -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <!-- Faculty -->
+            <div>
+                <h4 class="text-lg font-bold mb-2 text-orange-400">Faculty</h4>
+                <p class="text-gray-300">M.S Nagalakshmi</p>
+            </div>
+
+            <!-- Team Name -->
+            <div>
+                <h4 class="text-lg font-bold mb-2 text-orange-400">Team Name</h4>
+                <p class="text-gray-300">XYZ</p>
+            </div>
+
+            <!-- Team Members -->
+            <div>
+                <h4 class="text-lg font-bold mb-2 text-orange-400">Team Members</h4>
+                <ul class="text-gray-300 list-disc list-inside space-y-1">
+                    <li>A</li>
+                    <li>B</li>
+                    <li>C</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar / Company Info -->
+        <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-utensils text-white text-lg"></i>
+                </div>
+                <h3 class="text-xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
+                    Foodie Crush
+                </h3>
+            </div>
+            <p class="text-gray-300 mb-4 md:mb-0">Delicious food delivered to your doorstep. Fresh, fast, and always satisfying.</p>
+            <div class="flex space-x-2 items-center">
+                <span class="text-gray-300 text-sm">We Accept:</span>
+                <i class="fab fa-cc-visa text-2xl text-blue-400"></i>
+                <i class="fab fa-cc-mastercard text-2xl text-red-400"></i>
+                <i class="fab fa-cc-paypal text-2xl text-blue-300"></i>
+                <i class="fas fa-mobile-alt text-2xl text-green-400"></i>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <p class="text-gray-300 text-sm mt-4 text-center">© 2024 Foodie Crush. All rights reserved.</p>
+    </div>
+</footer>
+
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileSidebar.classList.add('open');
+            mobileOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeMobileMenuFunc() {
+            mobileSidebar.classList.remove('open');
+            mobileOverlay.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        closeMobileMenu.addEventListener('click', closeMobileMenuFunc);
+        mobileOverlay.addEventListener('click', closeMobileMenuFunc);
+
+        // FAQ toggle functionality
+        function toggleFAQ(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.rotate-icon');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(faq => {
+                if (faq !== answer) {
+                    faq.classList.remove('expanded');
+                }
+            });
+            
+            document.querySelectorAll('.rotate-icon').forEach(rotateIcon => {
+                if (rotateIcon !== icon) {
+                    rotateIcon.classList.remove('rotated');
+                }
+            });
+            
+            // Toggle current FAQ
+            answer.classList.toggle('expanded');
+            icon.classList.toggle('rotated');
+        }
+
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all items
+                document.querySelectorAll('.sidebar-item').forEach(sidebarItem => {
+                    sidebarItem.classList.remove('active');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Close mobile menu if open
+                if (window.innerWidth < 768) {
+                    closeMobileMenuFunc();
+                }
+            });
+        });
+
+        // Contact buttons functionality
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Contact Support')) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Redirecting to support chat...');
+                });
+            } else if (button.textContent.includes('Schedule a Call')) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Opening calendar to schedule a call...');
+                });
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98adecfa74213a20',t:'MTc1OTg0NTYzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

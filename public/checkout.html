@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie Crush - Checkout & Payment</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+.gradient-bg { background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); }
+
+/* Generic Button / Card Styles */
+.btn-primary { background:linear-gradient(135deg,#f97316,#ea580c); color:white; font-weight:bold; text-transform:uppercase; transition:all 0.3s ease; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(249,115,22,0.4); }
+
+.card { background:white; border-radius:16px; padding:16px; transition:all 0.3s ease; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+.card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.1); }
+
+.payment-option { display:flex; align-items:center; justify-center; padding:12px 20px; border:2px solid #e5e7eb; border-radius:16px; background:white; color:#6b7280; font-weight:600; cursor:pointer; transition:all 0.3s ease; position:relative; }
+.payment-option.active { border-color:#f97316; box-shadow:0 8px 25px rgba(249,115,22,0.3); color:white; background:linear-gradient(135deg,#f97316,#ea580c); }
+.payment-option.disabled { opacity:0.5; cursor:not-allowed; }
+.payment-option img { width:24px; height:24px; margin-right:8px; }
+
+.toggle-switch { position:relative; width:60px; height:32px; background:#e5e7eb; border-radius:16px; cursor:pointer; transition:all 0.3s ease; }
+.toggle-switch.active { background:linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.toggle-knob { position:absolute; top:4px; left:4px; width:24px; height:24px; background:white; border-radius:50%; transition:all 0.3s ease; box-shadow:0 2px 4px rgba(0,0,0,0.2); }
+.toggle-switch.active .toggle-knob { transform:translateX(28px); }
+
+.form-input { transition:all 0.3s ease; border:2px solid #e5e7eb; padding:12px; border-radius:12px; width:100%; }
+.form-input:focus { border-color:#f97316; box-shadow:0 0 0 3px rgba(249,115,22,0.1); outline:none; }
+
+.order-item { background:white; border-radius:12px; padding:16px; border:1px solid #f3f4f6; transition:all 0.3s ease; }
+.order-item:hover { box-shadow:0 4px 12px rgba(0,0,0,0.1); transform:translateY(-1px); }
+
+.offer-card { border-radius:16px; padding:16px; text-align:center; cursor:pointer; transition:all 0.3s ease; font-weight:600; color:white; background:linear-gradient(135deg,#f97316,#f59e0b); box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.offer-card:hover { transform:translateY(-4px); box-shadow:0 10px 25px rgba(249,115,22,0.3); }
+
+.donation-banner { background:#fff4f1; border:1px solid #fcd9c0; padding:12px 16px; border-radius:12px; display:flex; align-items:center; gap:8px; font-weight:600; color:#f97316; cursor:pointer; transition:all 0.3s ease; }
+.donation-banner input { accent-color:#f97316; }
+
+.slide-in { animation: slideIn 0.5s ease-out; }
+@keyframes slideIn { from { opacity:0; transform:translateY(20px);} to { opacity:1; transform:translateY(0);} }
+
+.popup { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index:100; display:none; }
+.popup-content { background:#10b981; padding:30px; border-radius:20px; text-align:center; max-width:320px; animation:scaleIn 0.4s ease; color:white; }
+.popup-content h2 { font-size:1.5rem; margin-bottom:10px; }
+@keyframes scaleIn { from { transform:scale(0.5); opacity:0;} to { transform:scale(1); opacity:1;} }
+
+@media (max-width: 768px) { .container-main { padding:16px; } .save-tags-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-white to-purple-50 min-h-screen">
+
+<!-- Header -->
+<header class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <div class="flex items-center">
+        <button onclick="window.location.href='index.html'" class="mr-4 p-2 rounded-full hover:bg-gray-100 transition-colors">
+          <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center mr-3">
+          <span class="text-white font-bold text-lg">FC</span>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-gray-900">Foodie Crush</h1>
+          <p class="text-xs text-gray-600">Checkout & Payment</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="text-right">
+          <p class="text-sm text-gray-600">Total Amount</p>
+          <p id="headerTotal" class="text-lg font-bold text-orange-500">💰 ₹0.00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container-main max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- Checkout Section -->
+    <div class="lg:col-span-2 space-y-6">
+
+      <!-- Order for someone else toggle -->
+      <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-semibold text-gray-900 text-lg">👥 Order for Someone Else</span>
+            <p class="text-sm text-gray-600 mt-1">Enable if this order is for another person</p>
+          </div>
+          <div class="toggle-switch" id="orderForOthersToggle">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="card slide-in">
+        <h2 class="text-2xl font-bold mb-4">💳 Choose Your Payment Method</h2>
+        
+        <!-- Recommended -->
+        <div class="mb-4">
+          <p class="font-semibold text-gray-700 mb-2">⭐ Recommended</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="payment-option active" data-pay="GooglePay" title="Google Pay UPI">🟢 Google Pay</div>
+            <div class="payment-option" data-pay="PhonePe" title="PhonePe UPI">🔵 PhonePe</div>
+            <div class="payment-option" data-pay="AmazonPay" title="Amazon Pay UPI">🟠 Amazon Pay</div>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="mb-4">
+          <p class="font-semibold text-gray-700 mb-2">💳 Cards</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="payment-option" data-pay="Card">💳 Add Card</div>
+          </div>
+        </div>
+
+        <!-- Wallets -->
+        <div class="mb-4">
+          <p class="font-semibold text-gray-700 mb-2">👛 Wallets</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="payment-option" data-pay="AmazonWallet">🟠 Amazon Pay</div>
+            <div class="payment-option" data-pay="Mobikwik">💙 Mobikwik</div>
+          </div>
+        </div>
+
+        <!-- Pay Later -->
+        <div class="mb-4">
+          <p class="font-semibold text-gray-700 mb-2">⏳ Pay Later</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="payment-option" data-pay="AmazonPayLater">⏳ Amazon Pay Later</div>
+          </div>
+        </div>
+
+        <!-- Netbanking -->
+        <div class="mb-4">
+          <p class="font-semibold text-gray-700 mb-2">🏦 Netbanking</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="payment-option" data-pay="Netbanking"> Netbanking</div>
+          </div>
+        </div>
+
+        <!-- Pay on Delivery -->
+        <div>
+          <p class="font-semibold text-gray-700 mb-2">💵 Pay on Delivery</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="payment-option" data-pay="COD">💵 UPI / Cash</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offers & Rewards -->
+      <div class="card slide-in">
+        <h2 class="text-2xl font-bold mb-4">🎁 Offers & Rewards</h2>
+        <div class="space-y-3">
+          <div class="offer-card">🎉 Promo: PIZZALOVE - Save ₹50</div>
+          <p class="text-sm text-gray-600">🏆 Earn 6.5 points for ₹318 spent</p>
+          <p class="text-sm text-gray-600">✨ You're eligible for 10 Reward points</p>
+        </div>
+      </div>
+
+      <!-- Address Form -->
+      <form id="addressForm" class="card space-y-6 slide-in">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-3">🏠 Building / House / Flat / Floor No *</label>
+          <input type="text" id="buildingInput" class="form-input" placeholder="e.g., Flat 2B, Building A, Floor 3" required>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-3">📍 Complete Address *</label>
+          <textarea id="addressInput" rows="4" class="form-input resize-none" placeholder="Enter your complete address..." required></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-3">💾 Save Address As</label>
+          <div class="save-tags-grid grid grid-cols-3 gap-3">
+            <button type="button" class="save-tag active" data-tag="Home">🏠 Home</button>
+            <button type="button" class="save-tag" data-tag="Office">🏢 Office</button>
+            <button type="button" class="save-tag" data-tag="Custom">✏️ Custom</button>
+          </div>
+          <input type="text" id="customTagInput" class="form-input mt-3 hidden" placeholder="Enter custom label">
+        </div>
+
+        <!-- Donation Banner -->
+        <label class="donation-banner">
+          <input type="checkbox" id="donationOpt" checked/> ❤️ Donate ₹2 to Feeding India
+        </label>
+
+        <button type="submit" id="placeOrderBtn" class="btn-primary w-full py-4 flex justify-center items-center text-lg shadow-lg">
+          🛒 Place Order
+        </button>
+      </form>
+    </div>
+
+    <!-- Order Summary Section -->
+    <div class="lg:col-span-1">
+      <div class="card slide-in sticky top-24">
+        <h3 class="text-xl font-bold text-gray-900 mb-6">🛍️ Your Order</h3>
+        <div id="orderItems" class="space-y-4 mb-6"></div>
+
+        <div class="border-t border-gray-200 pt-4 space-y-3">
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Subtotal</span>
+            <span id="subtotal" class="font-semibold"> ₹0.00</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Delivery Fee</span>
+            <span id="deliveryFee" class="font-semibold"> ₹2.50</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Service Fee</span>
+            <span id="serviceFee" class="font-semibold"> ₹1.50</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Tax</span>
+            <span id="tax" class="font-semibold"> ₹0.50</span>
+          </div>
+          <div class="border-t border-gray-200 pt-3">
+            <div class="flex justify-between items-center">
+              <span class="text-lg font-bold text-gray-900">Total</span>
+              <span id="total" class="text-xl font-bold text-orange-500">₹0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Popup -->
+<div id="orderPopup" class="popup">
+  <div class="popup-content">
+    <h2>✅ Order Placed! 🚗</h2>
+    <p>Your order is on the way.</p>
+    <button onclick="window.location.href='ordertrack.html'" class="btn-primary w-full py-3 rounded-xl font-bold text-white mt-4">📦 Track Order</button>
+  </div>
+</div>
+
+<script>
+// CONSTANTS
+const deliveryFee = 2.50;
+const serviceFee = 1.50;
+const tax = 0.50;
+let cart = JSON.parse(localStorage.getItem('foodiecrush_cart') || '[]');
+
+// RENDER ORDER ITEMS
+function renderOrderItems() {
+    const container = document.getElementById('orderItems');
+    container.innerHTML = '';
+    if (cart.length === 0) {
+        container.innerHTML = '<p class="text-gray-500 text-center">🛒 Your cart is empty</p>';
+        updateTotals(0);
+        return;
+    }
+    let subtotal = 0;
+    cart.forEach(item => {
+        const totalPrice = (item.price * item.quantity).toFixed(2);
+        subtotal += parseFloat(totalPrice);
+        const div = document.createElement('div');
+        div.className = 'order-item';
+        div.innerHTML = `
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-3">🍽️</span>
+                    <div>
+                        <h4 class="font-semibold text-gray-900">${item.name}</h4>
+                        <p class="text-sm text-gray-600">${item.type || ''} • ${item.cuisine || ''}</p>
+                    </div>
+                </div>
+                <span class="font-bold text-orange-500">×${item.quantity}</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">💰 ₹${item.price.toFixed(2)} each</span>
+                <span class="font-semibold">🪙 ₹${totalPrice}</span>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+    updateTotals(subtotal);
+}
+
+// UPDATE TOTALS
+function updateTotals(subtotal) {
+    const total = subtotal + deliveryFee + serviceFee + tax;
+    document.getElementById('subtotal').innerText = ` ₹${subtotal.toFixed(2)}`;
+    document.getElementById('serviceFee').innerText = ` ₹${serviceFee.toFixed(2)}`;
+    document.getElementById('tax').innerText = ` ₹${tax.toFixed(2)}`;
+    document.getElementById('total').innerText = ` ₹${total.toFixed(2)}`;
+    document.getElementById('headerTotal').innerText = ` ₹${total.toFixed(2)}`;
+}
+
+// Initial render
+renderOrderItems();
+
+// PAYMENT METHOD SELECTION
+const paymentOptions = document.querySelectorAll('.payment-option');
+let selectedPayment = 'GooglePay';
+
+paymentOptions.forEach(option => {
+    option.addEventListener('click', () => {
+        if(option.classList.contains('disabled')) return;
+        paymentOptions.forEach(o => o.classList.remove('active'));
+        option.classList.add('active');
+        selectedPayment = option.dataset.pay;
+    });
+});
+
+// ADDRESS TAG SELECTION
+const saveTags = document.querySelectorAll('.save-tag');
+const customTagInput = document.getElementById('customTagInput');
+let selectedTag = 'Home';
+
+saveTags.forEach(tag => {
+    tag.addEventListener('click', () => {
+        saveTags.forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+        selectedTag = tag.dataset.tag;
+        customTagInput.style.display = selectedTag === 'Custom' ? 'block' : 'none';
+    });
+});
+
+// TOGGLE ORDER FOR SOMEONE ELSE
+const orderToggle = document.getElementById('orderForOthersToggle');
+let orderForSomeoneElse = false;
+orderToggle.addEventListener('click', () => {
+    orderForSomeoneElse = !orderForSomeoneElse;
+    orderToggle.classList.toggle('active');
+});
+
+// FORM SUBMISSION
+document.getElementById('addressForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const building = document.getElementById('buildingInput').value.trim();
+    const address = document.getElementById('addressInput').value.trim();
+    const donationOpt = document.getElementById('donationOpt').checked;
+    const customLabel = customTagInput.value.trim();
+    const label = selectedTag === 'Custom' && customLabel ? customLabel : selectedTag;
+
+    if(!building || !address){
+        alert('Please fill all required fields');
+        return;
+    }
+
+    const orderData = {
+        cart,
+        totals: {
+            subtotal: parseFloat(document.getElementById('subtotal').innerText.replace(' ₹','')),
+            deliveryFee,
+            serviceFee,
+            tax,
+            total: parseFloat(document.getElementById('total').innerText.replace('💰 ₹',''))
+        },
+        address: { building, address, label },
+        paymentMethod: selectedPayment,
+        orderForSomeoneElse,
+        donationOpt
+    };
+
+    console.log('Order Data:', orderData);
+
+    // Show popup
+    document.getElementById('orderPopup').style.display = 'flex';
+});
+</script>
+</body>
+</html>

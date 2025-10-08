@@ -1,0 +1,1 @@
+// Menu page interactions (placeholder)\nconsole.log('Menu loaded');

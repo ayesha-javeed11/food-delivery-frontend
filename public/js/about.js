@@ -1,0 +1,1 @@
+// About page interactions (placeholder)\nconsole.log('About loaded');

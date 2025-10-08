@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie Crush - About Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Header & Navigation -->
+<header class="bg-white shadow-lg z-50">
+    <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between py-4">
+            <!-- Left Section: Logo and Corporate -->
+            <div class="flex items-center space-x-8">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-utensils text-white text-lg"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+                            Foodie Crush
+                        </h1>
+                    </a>
+                </div>
+
+                <!-- Corporate -->
+                <div class="hidden md:block">
+                    <a href="corporate.html" class="text-gray-600 font-medium hover:text-orange-500 cursor-pointer transition-colors">
+                        Foodie Crush Corporate
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Section: Nav Items -->
+            <div class="flex items-center space-x-6">
+                <!-- Search -->
+                <div class="relative">
+                    <button onclick="toggleSearch()" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors rounded-lg hover:bg-orange-50">
+                        <i class="fas fa-search text-lg"></i>
+                        <span class="hidden sm:block font-medium">Search</span>
+                    </button>
+                    <div id="searchBar" class="absolute top-full right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-xl p-4 hidden slide-enter">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-search text-gray-400"></i>
+                            <input type="text" id="searchInput" placeholder="Search for food, restaurants..." class="flex-1 outline-none text-gray-700 placeholder-gray-400">
+                            <button onclick="clearSearch()" class="text-orange-500 hover:text-orange-600">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-gray-100">
+                            <p class="text-xs text-gray-500 mb-2">Popular Searches</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm cursor-pointer hover:bg-orange-100 hover:text-orange-600">Pizza</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm cursor-pointer hover:bg-orange-100 hover:text-orange-600">Burger</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm cursor-pointer hover:bg-orange-100 hover:text-orange-600">Biryani</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offers -->
+                <div class="relative">
+                    <a href="offers.html" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors rounded-lg hover:bg-orange-50">
+                        <i class="fas fa-gift text-lg"></i>
+                        <span class="hidden sm:block font-medium">Offers</span>
+                    </a>
+                    <div class="absolute -top-1 -right-1 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs px-2 py-1 rounded-full font-bold animate-pulse">
+                        NEW
+                    </div>
+                </div>
+
+                <!-- Help -->
+                <a href="help.html" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors rounded-lg hover:bg-orange-50">
+                    <i class="fas fa-question-circle text-lg"></i>
+                    <span class="hidden sm:block font-medium">Help</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html" class="relative flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg hover:from-orange-600 hover:to-red-600 transition-all transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-shopping-cart text-lg"></i>
+                    <span class="font-medium">Cart</span>
+                    <span id="cartBadge" class="absolute -top-2 -right-2 bg-green-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center hidden animate-bounce">0</span>
+                </a>
+
+                <!-- Login -->
+                <a href="login.html" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-orange-500 transition-colors rounded-lg hover:bg-orange-50">
+                    <i class="fas fa-sign-in-alt text-lg"></i>
+                    <span class="hidden sm:block font-medium">Login</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center justify-between py-2 border-t border-gray-100">
+            <button onclick="toggleMobileMenu()" class="flex items-center space-x-2 text-gray-600">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden bg-white border-t border-gray-200 hidden">
+        <div class="px-6 py-4 space-y-4">
+            <a href="corporate.html" class="flex items-center space-x-3 text-gray-600 hover:text-orange-500">
+                <i class="fas fa-building w-5"></i>
+                <span>Foodie Crush Corporate</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 text-gray-600 hover:text-orange-500">
+                <i class="fas fa-search w-5"></i>
+                <span>Search</span>
+            </a>
+            <a href="offers.html" class="flex items-center space-x-3 text-gray-600 hover:text-orange-500">
+                <i class="fas fa-gift w-5"></i>
+                <span>Offers</span>
+                <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">NEW</span>
+            </a>
+            <a href="help.html" class="flex items-center space-x-3 text-gray-600 hover:text-orange-500">
+                <i class="fas fa-question-circle w-5"></i>
+                <span>Help</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .stat-counter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .timeline-dot {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+    <!-- About Us Section -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center animate-fade-in">
+                <h2 class="text-4xl font-bold text-gray-900 mb-8">ABOUT US</h2>
+                <p class="text-lg text-gray-600 max-w-4xl mx-auto mb-12 leading-relaxed">
+                    Foodie Crush is a new-age, customer-first food delivery platform offering a seamless experience through a unified app. Whether you're craving street food, gourmet meals, or daily essentials, we bring convenience to your fingertips with speed, reliability, and flavor.
+                </p>
+                
+                <!-- Icons Section -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="flex flex-col items-center hover-lift">
+                        <div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-12 h-12 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Food</h3>
+                        <p class="text-gray-600 text-center">Delicious meals from your favorite restaurants</p>
+                    </div>
+                    
+                    <div class="flex flex-col items-center hover-lift">
+                        <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-12 h-12 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M7 4V2C7 1.45 7.45 1 8 1S9 1.45 9 2V4H15V2C15 1.45 15.45 1 16 1S17 1.45 17 2V4H20C21.1 4 22 4.9 22 6V20C22 21.1 21.1 22 20 22H4C2.9 22 2 21.1 2 20V6C2 4.9 2.9 4 4 4H7ZM4 8V20H20V8H4ZM12 17L8 13L9.41 11.59L12 14.17L14.59 11.59L16 13L12 17Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Essentials</h3>
+                        <p class="text-gray-600 text-center">Daily groceries and household items</p>
+                    </div>
+                    
+                    <div class="flex flex-col items-center hover-lift">
+                        <div class="w-24 h-24 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-12 h-12 text-purple-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12,3L2,12H5V20H19V12H22L12,3M12,8.75A2.25,2.25 0 0,1 14.25,11A2.25,2.25 0 0,1 12,13.25A2.25,2.25 0 0,1 9.75,11A2.25,2.25 0 0,1 12,8.75M12,15C13.5,15 16.5,15.75 16.5,17.25V18H7.5V17.25C7.5,15.75 10.5,15 12,15Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Dineout</h3>
+                        <p class="text-gray-600 text-center">Reserve tables at premium restaurants</p>
+                    </div>
+                </div>
+                
+                <!-- Footer Note -->
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-900 gradient-bg bg-clip-text text-transparent">
+                        IPO DELIVERED – NOVEMBER 2025
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Journey Section -->
+    <section class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">THE FOODIE CRUSH JOURNEY</h2>
+                <p class="text-xl text-gray-600">Founded in 2020</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <!-- Visual -->
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-orange-400 to-purple-600 rounded-2xl p-8 text-center">
+                        <div class="bg-white rounded-full w-32 h-32 mx-auto mb-6 flex items-center justify-center">
+                            <svg class="w-16 h-16 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2ZM12 6.5L11.5 8.5L9.5 9L11.5 9.5L12 11.5L12.5 9.5L14.5 9L12.5 8.5L12 6.5Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Delivery Excellence</h3>
+                        <p class="text-white opacity-90">Bringing your favorite meals to your doorstep with speed and care</p>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="text-center hover-lift bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-center mb-3">
+                            <svg class="w-8 h-8 text-green-500 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-9H19V1h-2v1H7V1H5v1H4.5C3.11 2 2 3.11 2 4.5v15C2 20.89 3.11 22 4.5 22h15c1.39 0 2.5-1.11 2.5-2.5v-15C22 3.11 20.89 2 19.5 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold stat-counter mb-2">2 Billion+</h3>
+                        <p class="text-gray-600">Orders Delivered</p>
+                    </div>
+                    
+                    <div class="text-center hover-lift bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-center mb-3">
+                            <svg class="w-8 h-8 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 7.5V9M15 11.5C15.8 11.5 16.5 12.2 16.5 13S15.8 14.5 15 14.5 13.5 13.8 13.5 13 14.2 11.5 15 11.5M5 7V9L11 8.5V7L5 7Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold stat-counter mb-2">180k+</h3>
+                        <p class="text-gray-600">Delivery Partners</p>
+                    </div>
+                    
+                    <div class="text-center hover-lift bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-center mb-3">
+                            <svg class="w-8 h-8 text-purple-500 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12,3L2,12H5V20H19V12H22L12,3M12,8.75A2.25,2.25 0 0,1 14.25,11A2.25,2.25 0 0,1 12,13.25A2.25,2.25 0 0,1 9.75,11A2.25,2.25 0 0,1 12,8.75Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold stat-counter mb-2">400k+</h3>
+                        <p class="text-gray-600">Restaurant Partners</p>
+                    </div>
+                    
+                    <div class="text-center hover-lift bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-center mb-3">
+                            <svg class="w-8 h-8 text-orange-500 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12,2C17.5,2 22,6.5 22,12C22,17.5 17.5,22 12,22C6.5,22 2,17.5 2,12C2,6.5 6.5,2 12,2M15.31,7.38L14.24,8.45C15.04,9.25 15.5,10.31 15.5,11.5C15.5,12.69 15.04,13.75 14.24,14.55L15.31,15.62C16.5,14.43 17.25,12.78 17.25,11.5C17.25,10.22 16.5,8.57 15.31,7.38Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold stat-counter mb-2">500+</h3>
+                        <p class="text-gray-600">Cities Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Content -->
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">CAREERS AT FOODIE CRUSH</h2>
+                    <div class="space-y-6 mb-8">
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            At Foodie Crush, we foster a culture of innovation, learning, and growth. We're always on the lookout for passionate individuals ready to make an impact. Whether it's building new features, improving user experience, or expanding into new markets, we offer a platform where your ideas matter.
+                        </p>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            If you're excited to be part of a fast-paced, flavor-driven environment, Foodie Crush is the place for you.
+                        </p>
+                    </div>
+                    <button class="gradient-bg text-white px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Know More
+                    </button>
+                </div>
+                
+                <!-- Visual -->
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8">
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full mb-2"></div>
+                                <div class="h-2 bg-gray-200 rounded mb-1"></div>
+                                <div class="h-2 bg-gray-100 rounded w-3/4"></div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="w-8 h-8 bg-green-100 rounded-full mb-2"></div>
+                                <div class="h-2 bg-gray-200 rounded mb-1"></div>
+                                <div class="h-2 bg-gray-100 rounded w-2/3"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-sm">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full"></div>
+                                <div class="w-10 h-10 bg-blue-100 rounded-full"></div>
+                                <div class="w-10 h-10 bg-orange-100 rounded-full"></div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="h-3 bg-gray-200 rounded"></div>
+                                <div class="h-3 bg-gray-100 rounded w-4/5"></div>
+                                <div class="h-3 bg-gray-100 rounded w-3/5"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+<footer class="bg-black text-white py-12">
+    <div class="container mx-auto px-4">
+        <!-- Team Info Side by Side -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <!-- Faculty -->
+            <div>
+                <h4 class="text-lg font-bold mb-2 text-orange-400">Faculty</h4>
+                <p class="text-gray-300">M.S Nagalakshmi</p>
+            </div>
+
+            <!-- Team Name -->
+            <div>
+                <h4 class="text-lg font-bold mb-2 text-orange-400">Team Name</h4>
+                <p class="text-gray-300">XYZ</p>
+            </div>
+
+            <!-- Team Members -->
+            <div>
+                <h4 class="text-lg font-bold mb-2 text-orange-400">Team Members</h4>
+                <ul class="text-gray-300 list-disc list-inside space-y-1">
+                    <li>A</li>
+                    <li>B</li>
+                    <li>C</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar / Company Info -->
+        <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-utensils text-white text-lg"></i>
+                </div>
+                <h3 class="text-xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
+                    Foodie Crush
+                </h3>
+            </div>
+            <p class="text-gray-300 mb-4 md:mb-0">Delicious food delivered to your doorstep. Fresh, fast, and always satisfying.</p>
+            <div class="flex space-x-2 items-center">
+                <span class="text-gray-300 text-sm">We Accept:</span>
+                <i class="fab fa-cc-visa text-2xl text-blue-400"></i>
+                <i class="fab fa-cc-mastercard text-2xl text-red-400"></i>
+                <i class="fab fa-cc-paypal text-2xl text-blue-300"></i>
+                <i class="fas fa-mobile-alt text-2xl text-green-400"></i>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <p class="text-gray-300 text-sm mt-4 text-center">© 2024 Foodie Crush. All rights reserved.</p>
+    </div>
+</footer>
+
+
+    <script>
+        // Add smooth scrolling and interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate stats on scroll
+            const stats = document.querySelectorAll('.stat-counter');
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.8s ease-out';
+                    }
+                });
+            }, observerOptions);
+            
+            stats.forEach(stat => {
+                observer.observe(stat);
+            });
+            
+            // Add click handlers for navigation
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Add navigation logic here if needed
+                });
+            });
+            
+            // Add click handler for careers button
+            document.querySelector('button').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Thank you for your interest! Career opportunities coming soon.');
+            });
+        });
+    </script>
+</body>
+</html>
